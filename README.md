@@ -27,8 +27,8 @@ Use the CUDA 12.6 PyTorch build and a Windows-compatible Unsloth installation.
 
 ## Required files
 
-- Notebooks, `native_gec.py`, and `data/train.csv` / `data/test.csv`.
-- The llama.cpp converter and its supporting modules. Include the checkout without `.git`, retaining its license, or recreate it:
+- Notebooks, `native_gec.py`, and `data/test.csv`; training also requires `data/train.csv`.
+- For training and adapter export, the llama.cpp converter and its supporting modules. Include the checkout without `.git`, retaining its license, or recreate it:
 
 ```powershell
 git clone https://github.com/ggml-org/llama.cpp.git tools/llama.cpp
@@ -52,6 +52,12 @@ Mamay: 82ca9f82e62d1449987016838f2470d467e02fe23b36e84b5e245a08f345d4a3
 ```
 
 An offline archive also needs these model files and the runtime dependencies. `qwen_lora.ipynb` is the separate Hugging Face/NF4 reference and downloads its pinned checkpoint.
+
+## Inference only
+
+Run `qwen35_inference.ipynb` with `native_gec.py` in the same directory. It downloads the winning adapter from [Hugging Face](https://huggingface.co/ArtemDziuba/qwen35-ukrainian-gec-adapter) into `qwen35_adapter/`. Install the Qwen base model with `ollama pull qwen3.5:4b`, then run all cells.
+
+Input: `data/test.csv` (`id`, `source`). Output: `submissions/qwen35_hf_submission.csv` (`id`, `correction`), overwritten on rerun. Requires the Windows/Ollama CUDA runtime above, `transformers`, and `huggingface_hub`; Unsloth and the converter are unnecessary for inference.
 
 ## Reproduce the best result
 
